@@ -503,8 +503,8 @@ const BDA = '<span class="badge badge-amber">BDA</span>';
 
 /* ---------- ROUTING QUICK LOOKUP DATA (SOPs 1, 5, 9 + call scripts) ---------- */
 const INS_LOOKUP = {
-  qhg: ['PPO','POS','OAP',['Unidentified plan type','OON $ amounts on VerifyTX OON tabs'],['Unidentified plan, card shows OON','After card review'],['Employer plan, OON on card','Unverified-insurance path'],['Medicaid / Medicare + private pay','Budget fits $1,000–$5,000/day']],
-  bda: ['HMO','EPO',['OAP-IN / OAP-INN','INN benefits only'],['Unidentified plan, no OON','After card review'],['Marketplace plan','Unverified-insurance path'],['Ambetter','Mandatory BDA carrier'],['Oscar Health','Mandatory BDA carrier'],['Baylor Scott & White','Mandatory BDA carrier'],['Select Health','Mandatory BDA carrier'],['VA Insurance','Mandatory BDA carrier'],['TRICARE','Mandatory BDA carrier'],['Sharp Health','Mandatory BDA carrier'],['Premera BCBS','Mandatory · even PPO'],['BCBS Texas','Mandatory · even PPO'],['Medicaid / Medicare — Iowa, Kentucky, Ohio','MH or SUD · call script; confirm *'],['Medicaid / Medicare — Texas','SUD only · call script; confirm *']],
+  qhg: ['PPO','POS','OAP',['Unidentified plan type','OON $ amounts on VerifyTX OON tabs'],['Unidentified plan, card shows OON','After card review'],['Employer plan, OON on card','Can’t verify: exception, all 3 conditions'],['Medicaid / Medicare + private pay','Budget fits $1,000–$5,000/day']],
+  bda: ['HMO','EPO',['OAP-IN / OAP-INN','INN benefits only'],['Unidentified plan, no OON','After card review'],['Marketplace plan','Can’t verify: exception, all 3 conditions'],['Ambetter','Mandatory BDA carrier'],['Oscar Health','Mandatory BDA carrier'],['Baylor Scott & White','Mandatory BDA carrier'],['Select Health','Mandatory BDA carrier'],['VA Insurance','Mandatory BDA carrier'],['TRICARE','Mandatory BDA carrier'],['Sharp Health','Mandatory BDA carrier'],['Premera BCBS','Mandatory · even PPO'],['BCBS Texas','Mandatory · even PPO'],['Medicaid / Medicare — Iowa, Kentucky, Ohio','MH or SUD · call script; confirm *'],['Medicaid / Medicare — Texas','SUD only · call script; confirm *']],
   gov: ['Medicaid','Medicare',['Medicaid HMO','Government pathway, not HMO'],['Medicare Advantage PPO','Government pathway, not PPO'],['State-funded plan','Confirm it is state-funded first'],['Uninsured','Private pay, else SAMHSA'],['Inactive policy','Ask about other coverage first']],
 };
 function insChips(list, cls){
@@ -584,13 +584,13 @@ const FACILITIES = [
    life:'Chef-prepared meals · Meetings 1–2×/week · On-site gym · Trails, fishing ponds, equine and bovine experiences',
    cash:'$1,500–$2,000/day (detox, 7-day minimum)'},
   {region:'New Jersey', n:'Wellness Recovery NJ', ab:'WRC', city:'West Windsor, NJ', addr:'231 Clarksville Rd Suite A, West Windsor, NJ', web:'wellnessrecoverynj.com', air:'EWR, PHL', acc:'JCAHO',
-   loc:'SUD and MH PHP / IOP / OP · Virtual IOP night track', spec:'SUD and dual diagnosis · Full mental health spectrum', focus:'Mood, anxiety, trauma, OCD · Personality disorders · MAT as appropriate (buprenorphine max 16 mg)',
+   loc:'SUD and MH PHP / IOP / OP · Virtual night track currently unavailable', spec:'SUD and dual diagnosis · Full mental health spectrum', focus:'Mood, anxiety, trauma, OCD · Personality disorders · MAT as appropriate (buprenorphine max 16 mg)',
    beds:'Gender-specific housing — 3 male houses, 3 female houses', los:'30–90 days (up to 6 months)', blackout:'Not listed', phones:'Clients keep phones (not during programming)',
    rules:'Family visits mainly Sundays (family liaison: Sue Harrison) · Emotional support animals case by case, records required',
    life:'Clients cook at housing (groceries provided); PHP lunch at facility · Gym 3×/week · Transport to meetings · Job-search help',
-   virtual:'Virtual IOP Mon, Wed, Thu 6–9 PM · psychiatric evaluation and medication management required · weekly in-person urine drug screen',
+   virtual:'<b>Currently unavailable.</b> Don’t offer it until QHG announces it has reopened.',
    cash:'$750/day with housing · $500/day without · $1,000/day private (if available)'},
-  {region:'Ohio', n:'The Ohio Recovery Collective', ab:'ORC', city:'Steubenville, OH', addr:'4525 Sunset Blvd, Steubenville, OH 43952 (clinical)', web:'theohiorc.com', air:'PIT, CMH, CLE', acc:'Sheet lists both “in progress” and JCAHO — confirm',
+  {region:'Ohio', n:'The Ohio Recovery Collective', ab:'ORC', city:'Steubenville, OH', addr:'4525 Sunset Blvd, Steubenville, OH 43952 (clinical)', web:'theohiorc.com', air:'PIT, CMH, CLE', acc:'Pending confirmation',
    loc:'SUD / MH primary PHP / IOP / OP · SUD virtual IOP', spec:'SUD and dual-diagnosis care', focus:'MAT as appropriate (buprenorphine max 16 mg)',
    beds:'Male house, Smithfield (22 beds) · Female house, Bloomingdale (9 beds)', los:'30–90 days (up to 6 months)', blackout:'Not listed', phones:'Clients keep phones (not during programming)',
    rules:'Family visits Sundays with clinical approval · Transport to meetings 2–3×/week',
@@ -619,6 +619,7 @@ const FACILITIES = [
 
 /* ---------- WHAT'S CHANGED (add new entries at the top) ---------- */
 const CHANGELOG = [
+  {date:'Dec 22, 2026', tag:'Director', title:'Director clarifications applied', body:'BDA referrals now go through Salesforce only, callbacks are quoted at 30 minutes to an hour, and there are eight BDA questions. Also new: the employer and marketplace exception for unverified insurance, state routing for Medicaid and Medicare, the outbound and card-photo phone lines, and the New Jersey virtual track coming off.', link:'director-decisions'},
   {date:'Dec 21, 2026', tag:'SOP', title:'Starting the Shift updated from the training video', body:'Added the CTM “Check Station” step, the 7 AM Eastern start, the three Attempting Contact list views, click-to-dial, and checking Inbound Forms – Queue Owned throughout the day.', link:'sop-shift'},
   {date:'Dec 21, 2026', tag:'Launch', title:'Knowledge base launched', body:'All ten SOPs, five call scripts, the routing quick lookup, the disposition matrix, levels of care and all 15 Quadrant programs are now searchable in one place.', link:'sop-library'},
   {date:'Dec 21, 2026', tag:'Review', title:'Open items logged for director review', body:'Eleven places where the source documents disagree or await approval — including BDA callback time, OAP routing and the Medicaid/Medicare state exceptions.', link:'open-items'},
@@ -635,18 +636,19 @@ const DOC_META = {
   'sop-shift':{src:'SOP 2 · shift video',ver:'1.0',owner:'Director of Client Engagement',status:'pending',note:'Video adds steps not in SOP 2 (see Open Items).'},
   'sop-newform':{src:'SOP 3',ver:'1.0',owner:'Director of Client Engagement',status:'signoff'},
   'sop-verifytx':{src:'SOP 4',ver:'1.0',owner:'Director of Client Engagement',status:'signoff'},
-  'sop-routing':{src:'SOPs 1 & 5',ver:'1.0',owner:'Director of Lead Recovery & Client Engagement',status:'pending',note:'SOP 1 interim procedures pending director approval; OAP routing differs from SOP 3.'},
+  'sop-routing':{src:'SOPs 1 & 5 · director clarifications',ver:'1.0',owner:'Director of Lead Recovery & Client Engagement',status:'approved',note:'SOP 1 updated and approved (G8). OAP routing still differs from SOP 3.'},
   'sop-qhg':{src:'SOP 6',ver:'1.0',owner:'Director of Client Engagement',status:'signoff'},
-  'sop-bda':{src:'SOP 7',ver:'1.0',owner:'Director of Client Engagement',status:'pending',note:'Callback window (30 min vs 30–60 min) and #bda-admissions workflow to confirm.'},
+  'sop-bda':{src:'SOP 7 · C1–C3, C7',ver:'1.0',owner:'Director of Client Engagement',status:'approved',note:'30 min to 1 hour, Salesforce only, eight questions.'},
   'sop-docs':{src:'SOP 8',ver:'1.0',owner:'Director of Client Engagement',status:'signoff'},
-  'sop-unverified':{src:'SOP 9',ver:'1.0',owner:'Director of Client Engagement',status:'signoff'},
-  'sop-privatepay':{src:'SOP 10',ver:'1.0',owner:'Director of Client Engagement',status:'pending',note:'Financially-unqualified disposition differs from SOP 1; range vs NJ/OH rates.'},
-  'dispositions':{src:'SOP 1',ver:'1.0',owner:'Director of Lead Recovery & Client Engagement',status:'pending',note:'Rows marked * are proposed interim handling.'},
+  'sop-unverified':{src:'SOP 9 · C5',ver:'1.0',owner:'Director of Client Engagement',status:'approved',note:'Employer and marketplace exception added.'},
+  'sop-privatepay':{src:'SOP 10 · C4',ver:'1.0',owner:'Director of Client Engagement',status:'approved',note:'SOP 10 is the final approved policy.'},
+  'dispositions':{src:'SOP 1',ver:'1.0',owner:'Director of Lead Recovery & Client Engagement',status:'pending',note:'SOP 1 is now approved (G8): check the rows marked * against the updated version.'},
   'notes':{src:'SOPs 1, 6, 8, 10',ver:'1.0',owner:'Director of Client Engagement',status:'signoff'},
   'cheat-sheet':{src:'SOPs 1–10',ver:'—',owner:'Client Engagement',status:'ref'},
-  'insurance-lookup':{src:'SOPs 1, 5, 9 · call scripts',ver:'—',owner:'Client Engagement',status:'pending',note:'Medicaid/Medicare state exceptions come from the call script only.'},
-  'medicaid-script':{src:'Medicaid & Medicare Call Script',ver:'—',owner:'Client Engagement',status:'pending',note:'State exceptions (IA, KY, OH, TX) not in SOPs 1 or 10.'},
-  'facilities':{src:'Quadrant Facilities sheet',ver:'—',owner:'Quadrant Health Group',status:'issues',note:'Ocean Coast website spelling; Ohio accreditation; NJ virtual track days.'},
+  'insurance-lookup':{src:'SOPs 1, 5, 9 · C5, C6',ver:'—',owner:'Client Engagement',status:'approved'},
+  'medicaid-script':{src:'Medicaid & Medicare Call Script · C6',ver:'—',owner:'Client Engagement',status:'approved'},
+  'facilities':{src:'Quadrant Facilities sheet',ver:'—',owner:'Quadrant Health Group',status:'issues',note:'NJ virtual unavailable (C8); Ohio accreditation pending; Ocean Coast website spelling.'},
+  'director-decisions':{src:'Director SOP clarifications v1.0',ver:'1.0',owner:'Director of Client Engagement',status:'approved'},
   'levels-of-care':{src:'Levels of Care Training Guide',ver:'—',owner:'Training lead',status:'ref'},
 };
 const STATUS = {
@@ -654,6 +656,7 @@ const STATUS = {
   signoff:{label:'v1.0 · sign-off not on file',cls:'badge-gray',icon:'pen-line'},
   issues:{label:'Data to confirm',cls:'badge-pending',icon:'alert-triangle'},
   ref:{label:'Reference',cls:'badge-brand',icon:'book-open'},
+  approved:{label:'Director approved · Dec 22',cls:'badge-brand',icon:'badge-check'},
 };
 const metaOf = id => DOC_META[id] || {src:'Reference',ver:'—',owner:'Client Engagement',status:'ref'};
 const statusBadge = (id, extra='') => { const s=STATUS[metaOf(id).status]; return `<span class="badge ${s.cls} ${extra}"><i data-lucide="${s.icon}" class="w-3 h-3"></i> ${s.label}</span>`; };
@@ -668,7 +671,7 @@ const ARTICLES = [
     tags:['cheat sheet','quick reference','five minutes','routing','qhg','bda','never','document','called 2x'],
     excerpt:'The whole job on one page — keep it open while a form is in your queue.',
     body:()=>`
-      ${C.callout('success','★ The 10-second reminder','<div class="font-700 text-[.95rem] tracking-wide" style="color:var(--text)">ACCEPT → VERIFY → CONVERT → ROUTE → DOCUMENT</div><div class="mt-1.5">First contact attempt within <b>5 minutes</b>, even if verification is still pending.</div><div class="text-xs mt-1" style="color:var(--text-3)">Never convert until qualifying insurance is verified.</div>')}
+      ${C.callout('success','★ The 10-second reminder','<div class="font-700 text-[.95rem] tracking-wide" style="color:var(--text)">ACCEPT → VERIFY → CONVERT → ROUTE → DOCUMENT</div><div class="mt-1.5">First contact attempt within <b>5 minutes</b>, even if verification is still pending.</div><div class="text-xs mt-1" style="color:var(--text-3)">Never convert until qualifying insurance is verified (one exception: SOP 9, employer or marketplace plans).</div>')}
 
       <h2 id="cs-flow">1 · New form flow</h2>
       ${C.timeline([
@@ -685,17 +688,17 @@ const ARTICLES = [
         ['HMO, EPO, OAP-INN, INN only', BDA+' prep for callback', 'Closed – Referring Out – Unqualified Insurance · owner Robert Spady · Send Referral'],
         ['Mandatory BDA carrier (any plan type)', BDA, 'Same as BDA'],
         ['Medicaid / Medicare', 'Private-pay conversation', 'Budget fits → QHG · no → SAMHSA, don’t convert'],
-        ['Verification failed, no answer', 'Form Sub – Need More Info', 'Stay a lead · don’t convert'],
+        ['Verification failed, no answer', 'Form Sub - Need More Info', 'Stay a lead · don’t convert'],
       ])}
 
       <h2 id="cs-noanswer">3 · No answer</h2>
-      ${C.checklist(['Missed an Omni-Channel ding? Check <b>Leads → Inbound Forms – Queue Owned</b> — change the owner to you.','Call → second call when permitted → voicemail → approved text.','Note it exactly: <b>Called 2x NA, LVM, STM</b> — only if all of those happened.','Verified → Attempting Contact stage. Not verified → Form Sub – Need More Info.'])}
+      ${C.checklist(['Missed an Omni-Channel ding? Check <b>Leads → Inbound Forms – Queue Owned</b> — change the owner to you.','Call → second call when permitted → voicemail → approved text.','Note it exactly: <b>Called 2x NA, LVM, STM</b> — only if all of those happened.','Verified → Attempting Contact stage. Not verified → Form Sub - Need More Info.'])}
 
       <h2 id="cs-numbers">4 · Numbers</h2>
-      ${C.table(['Line','Number'],[['QHG Admissions live transfer (Outside Number)','844-493-9458'],['SAMHSA National Helpline','1-800-662-4357'],['SAMHSA online','FindTreatment.gov']])}
+      ${C.table(['Line','Number'],[['QHG Admissions live transfer (Outside Number)','844-493-9458'],['Outbound calls, callbacks and voicemail callback number','(855) 918-1565'],['Insurance card photos (Lead Recovery local text line)','(561) 264-6032'],['SAMHSA National Helpline','1-800-662-4357'],['SAMHSA online','FindTreatment.gov']])}
 
       <h2 id="cs-never">5 · Never</h2>
-      ${C.xlist(['Guarantee coverage, admission, a price or a length of stay','Convert unverified insurance on the client’s word','Enter guessed information or fabricate screening answers','Change ownership or document a transfer before QHG accepts','Send a BDA referral before the client is actually prepared','Send insurance cards or PHI outside approved secure channels'])}
+      ${C.xlist(['Guarantee coverage, admission, a price or a length of stay','Convert unverified insurance unless all three exception conditions are met (SOP 9)','Live-transfer a client to BDA','Enter guessed information or fabricate screening answers','Change ownership or document a transfer before QHG accepts','Send a BDA referral before the client is actually prepared','Send insurance cards or PHI outside approved secure channels'])}
       ${C.callout('danger','Safety first','Any immediate safety concern (including S/I or H/I) goes through the company crisis escalation procedure before routine processing.')}
     `,
   },
@@ -755,7 +758,8 @@ const ARTICLES = [
         {n:'Omni-Channel', use:'Routes new forms inside Salesforce; stay Available/Online', url:''},
         {n:'VerifyTX', use:'Eligibility, plan type, INN/OON benefits', url:''},
         {n:'CTM softphone', use:'Calls, voicemails, warm transfers; stay Ready', url:''},
-        {n:'Slack', use:'Live Transfer Incoming workflow (QHG Admissions channel) · #bda-admissions', url:''},
+        {n:'Slack', use:'<b>#qhg-admissions</b>: submit Live Transfer Incoming before every QHG warm transfer. BDA referrals go through Salesforce only.', url:''},
+        {n:'Phone lines', use:'Outbound, callbacks and voicemail: <b>(855) 918-1565</b> · Card photos: Lead Recovery local text line <b>(561) 264-6032</b>', url:''},
         {n:'Quadrant website', use:'Public site and Verify Insurance page', url:'quadranthealthgroup.com'},
       ];
       const link=(u,t)=>`<a class="kb-link" href="https://${u}" target="_blank" rel="noopener">${t||u}</a>`;
@@ -834,7 +838,7 @@ const ARTICLES = [
       <h2 id="outreach">3 · Outreach</h2>
       ${C.checklist(['Answered → confirm needs → route (QHG or BDA).','Unanswered → second call when permitted → approved voicemail → approved intro text.','Note: <b>Called 2x NA, LVM, STM</b> → Attempting Contact stage.'])}
       <h2 id="exceptions">4 · Exceptions</h2>
-      ${C.table(['Case','Action'],[['Unable to verify','Stay a lead; get missing info; voicemail + text; Client Notes; Form Sub – Need More Info; reverify when corrected.'],['Medicaid / Medicare','Private-pay SOP; SAMHSA when appropriate; never convert as commercial insurance.']])}
+      ${C.table(['Case','Action'],[['Unable to verify','Stay a lead; get missing info; voicemail + text; Client Notes; Form Sub - Need More Info; reverify when corrected.'],['Medicaid / Medicare','Private-pay SOP; SAMHSA when appropriate; never convert as commercial insurance.']])}
     `,
   },
   {
@@ -860,7 +864,7 @@ const ARTICLES = [
         ['Insurance is inactive','Ask whether there’s another active policy.'],
       ])}
       ${C.callout('info','Reverify','Check the original form for your own typos first. With corrected info: open the record → <b>Edit VOB</b> → update → <b>Save and Verify</b>.')}
-      ${C.callout('danger','Do not convert','Until qualifying insurance is successfully verified. No answer → Called 2x NA, LVM, STM → Form Sub – Need More Info.')}
+      ${C.callout('danger','Do not convert','Until qualifying insurance is successfully verified. No answer → Called 2x NA, LVM, STM → Form Sub - Need More Info.')}
     `,
   },
   {
@@ -871,8 +875,8 @@ const ARTICLES = [
     body:()=>`
       <h2 id="order">Ask these in order</h2>
       ${C.timeline([
-        {t:'Medicaid or Medicare?', d:'Including Medicaid HMO and Medicare Advantage PPO → private-pay conversation, else SAMHSA. Government coverage beats any PPO/HMO label.'},
-        {t:'Did VerifyTX fail?', d:'Fix info and reverify. No answer → Form Sub – Need More Info. Don’t convert.'},
+        {t:'Medicaid or Medicare?', d:'Including Medicaid HMO and Medicare Advantage PPO. Check state routing first: IA, KY, OH (any concern) and TX (substance use) → BDA callback. Everyone else → private-pay conversation, else SAMHSA. Government coverage beats any PPO/HMO label.'},
+        {t:'Did VerifyTX fail?', d:'Fix info and reverify. No answer → Form Sub - Need More Info. Don’t convert.'},
         {t:'Mandatory BDA carrier?', d:BDA+' regardless of plan type or OON benefits.'},
         {t:'Plan type / OON', d:QHG+' PPO, POS, OAP, OON benefits · '+BDA+' HMO, EPO, OAP-IN/INN, INN only.'},
       ])}
@@ -882,7 +886,7 @@ const ARTICLES = [
         ['Active commercial HMO / EPO / OAP-IN', BDA+' prepped for callback','Yes'],
         ['Medicaid / Medicare','Private pay or SAMHSA','No, unless private pay approved'],
         ['Uninsured / inactive','Other coverage, private pay or SAMHSA','No, unless qualified'],
-        ['Unable to verify','Form Sub – Need More Info','No'],
+        ['Unable to verify','Form Sub - Need More Info','No'],
       ])}
       <h2 id="carriers">Mandatory BDA carriers</h2>
       <div class="flex flex-wrap gap-2">${['Ambetter','Oscar Health','Baylor Scott & White','Select Health','VA Insurance','TRICARE','Sharp Health','Premera BCBS','BCBS Texas'].map(n=>`<span class="badge badge-amber" style="font-size:.8rem;padding:.35rem .75rem">${n}</span>`).join('')}</div>
@@ -910,7 +914,7 @@ const ARTICLES = [
       <h2 id="steps">The transfer</h2>
       ${C.timeline([
         {t:'Prepare the client', d:'Self or loved one; MH, SUD or both (diagnoses, substances); city and state; readiness and barriers. Get agreement to speak with admissions.'},
-        {t:'Submit the Slack workflow — before transferring', d:'QHG Admissions channel → <b>Live Transfer Incoming</b> workflow → complete every field → submit and confirm. A regular Slack message doesn’t count.'},
+        {t:'Submit the Slack workflow — before transferring', d:'<b>#qhg-admissions</b> → <b>Live Transfer Incoming</b> workflow → complete every field → submit and confirm. A regular Slack message doesn’t count.'},
         {t:'Warm transfer', d:'Brief hold → softphone → add <b>Outside Number 844-493-9458</b>.'},
         {t:'Summarize', d:'When a QHG rep answers: needs, diagnoses/substances, city and state.'},
         {t:'Introduce', d:'Introduce both parties, confirm they can hear each other, complete the transfer. Never drop off before the handoff is confirmed.'},
@@ -926,11 +930,11 @@ const ARTICLES = [
   {
     id:'sop-bda', cat:'SOPs', icon:'phone-call', title:'SOP 7 · BDA Callback',
     author:'SOP 7 · Director of Client Engagement', updated:'Dec 9, 2026', read:5,
-    tags:['bda','callback','seven questions','send referral','referral reason','robert spady','closed referring out','texas','quadrant','bda-admissions'],
-    excerpt:'Screen with the seven questions, prepare the client, then Opp Note, stage, owner and Send Referral.',
+    tags:['bda','callback','eight questions','send referral','referral reason','robert spady','closed referring out','texas','quadrant','30 minutes to an hour'],
+    excerpt:'Screen with the eight questions, prepare the client, then Opp Note, stage, owner and Send Referral.',
     body:()=>`
-      ${C.callout('danger','No live transfer','BDA leads are never live transferred. You screen, prepare the client for a callback and submit the referral.')}
-      <h2 id="questions">The seven questions (+1)</h2>
+      ${C.callout('danger','Callback only','Never live-transfer a client to BDA. You screen, prepare the client for a callback and submit the referral in Salesforce. There is no BDA Slack step.')}
+      <h2 id="questions">The eight questions</h2>
       ${C.table(['#','Question','Capture'],[
         ['1','What substances are you using, how often, and when was your last use?','Substance, frequency, DOLU for each'],
         ['2','Any significant mental health concerns or diagnoses?','Major MH concerns'],
@@ -939,19 +943,22 @@ const ARTICLES = [
         ['5','What level of care are you seeking?','Detox, residential, PHP, IOP or unsure'],
         ['6','What city and state are you physically located in?','City and state'],
         ['7','Are you willing to travel, and can you cover transportation?','Willingness and funds'],
-        ['+','Are you currently in a treatment facility or program?','Facility and level of care'],
+        ['8','“Are you currently in a treatment facility? If so, what level of care are you receiving there?” Ask on every BDA screen.','Facility and level of care, in the referral and the Opp Note'],
       ])}
-      ${C.callout('info','Accuracy','Record unknown or declined answers exactly as given. Confirm best callback number, availability and time zone.')}
+      ${C.callout('info','Accuracy','Record unknown or declined answers exactly as given.')}
+      <h2 id="window">Set the callback expectation</h2>
+      ${C.script('Callback window', `<span class="say">“Our team should call you back in 30 minutes to an hour. Will you be available then?”</span>`)}
+      <p>Record the client’s availability and time zone.</p>
       <h2 id="salesforce">Salesforce and referral</h2>
       ${C.timeline([
-        {t:'Opp Note', d:'All seven answers, location, plan type, barriers, callback instructions.'},
+        {t:'Opp Note', d:'All eight answers, location, plan type, barriers, callback instructions.'},
         {t:'Sales Stage', d:'<b>Closed – Referring Out – Unqualified Insurance</b>.'},
         {t:'Opportunity Owner', d:'<b>Robert Spady</b> — every time. Save.'},
         {t:'Send Referral', d:'Top of the opportunity → <b>Send Referral</b> → <b>“Texas”</b> if the client is in Texas, otherwise <b>“Quadrant”</b>.'},
         {t:'Referral Reason', d:'Same details (template below) → Send Referral → confirm it went through.'},
       ])}
-      ${C.script('Referral Reason template', `PREPPED FOR CALLBACK – BDA REFERRAL<br>Substances / frequency / last use:<br>Mental health concerns:<br>Medical concerns:<br>Sex offender status:<br>Requested level of care:<br>Current city and state:<br>Willingness to travel / transportation funds:<br>Verified plan type:<br>Treatment readiness / barriers:<br>Best callback number / availability / time zone:`)}
-      ${C.callout('warn','Both are mandatory','An Opp Note and a submitted referral. Changing stage and owner alone does not complete the referral. SOP 1 also lists a Prepped for Callback workflow in #bda-admissions — confirm with your supervisor.')}
+      ${C.script('Referral Reason template', `PREPPED FOR CALLBACK – BDA REFERRAL<br>Substances / frequency / last use:<br>Mental health concerns:<br>Medical concerns:<br>Sex offender status:<br>Current treatment facility / level of care:<br>Requested level of care:<br>Current city and state:<br>Willingness to travel / transportation funds:<br>Verified plan type:<br>Treatment readiness / barriers:<br>Best callback number / availability / time zone:`)}
+      ${C.callout('warn','Both are mandatory','An Opp Note and a submitted referral, in Salesforce only. Changing stage and owner alone does not complete the referral.')}
       <h2 id="exceptions">Exceptions</h2>
       ${C.table(['Case','Action'],[['No answer','Document each attempt; don’t mark prepared for callback'],['Later callback','Date, time and time zone in Opp Note and Referral Reason'],['Incomplete screening','Get the missing info or escalate'],['Referral fails','Tell supervisor; resolve and confirm — don’t assume it sent'],['Missed callback','Notify BDA contact or supervisor; document'],['Safety concern','Crisis escalation before the referral']])}
     `,
@@ -969,7 +976,7 @@ const ARTICLES = [
       <h2 id="contact">On a successful contact, capture</h2>
       ${C.checklist(['Self or loved one','Treatment needs; substances and DOLU','Mental health and medical concerns','Location and requested level of care','Verified insurance and plan type','Readiness, barriers and next steps'])}
       <h2 id="handoffs">Handoff verification</h2>
-      ${C.table(['','QHG live transfer','BDA callback'],[['Note','Detailed Opp Note','Detailed Opp Note + seven questions'],['Stage','Pending VOB','Closed – Referring Out – Unqualified Insurance'],['Owner','Receiving admissions rep','Robert Spady'],['Confirm','Successful transfer','Send Referral submitted']])}
+      ${C.table(['','QHG live transfer','BDA callback'],[['Note','Detailed Opp Note','Detailed Opp Note + eight questions'],['Stage','Pending VOB','Closed – Referring Out – Unqualified Insurance'],['Owner','Receiving admissions rep','Robert Spady'],['Confirm','Successful transfer','Send Referral submitted']])}
       <h2 id="fields">Required fields</h2>
       <p>Name, DOB, phone, Lead Source (Media for new forms), Payment Method, carrier, Member ID, Plan Type, owner and stage.</p>
       ${C.callout('danger','Never','Fabricate screening answers, invent missing answers, or claim a failed handoff was completed. Attribute statements to the client.')}
@@ -992,11 +999,14 @@ const ARTICLES = [
         {t:'Document', d:'The conversation and the verification outcome.'},
       ])}
       ${C.script('Suggested script', `<span class="say">“I wasn’t able to get your insurance verified with the information we received. Would you mind confirming a few details or providing pictures of your insurance card?”</span>`)}
-      <h2 id="still">Still unresolved — read the card</h2>
-      ${C.table(['Card shows','Path'],[['Employer plan with OON on card', QHG+' workflow and live transfer'],['Marketplace plan, or no OON on card', BDA+' seven questions, callback and referral']])}
+      <h2 id="still">Still can’t verify — the employer and marketplace exception</h2>
+      <p>Convert the lead to an opportunity <b>only when all three</b> are true:</p>
+      ${C.checklist(['The client is confident the plan is active.','The client confirms <b>employer or marketplace</b> coverage.','The client provides clear card photos with accurate information.'])}
+      ${C.table(['Card shows','Path'],[['Employer plan with OON on card', QHG+' workflow and live transfer'],['Marketplace plan, or no OON on card', BDA+' eight questions, callback and referral']])}
+      ${C.callout('warn','Document it','Handoff notes must include the exact words <b>“not verifying in verify”</b>. Keep verification marked <b>unresolved</b>. If any condition is missing, keep the lead in <b>Form Sub - Need More Info</b>.')}
       <h2 id="noanswer">If the client doesn’t answer</h2>
-      ${C.checklist(['Two calls when permitted, voicemail, approved text.','Client Notes: the verification error and every outreach action.','Move to <b>Form Sub – Need More Info</b>; save without converting.'])}
-      ${C.callout('danger','Card images','Only approved systems. Never store images on personal devices.')}
+      ${C.checklist(['Two calls when permitted, voicemail, approved text.','Client Notes: the verification error and every outreach action.','Move to <b>Form Sub - Need More Info</b>; save without converting.'])}
+      ${C.callout('danger','Card images','Card photos come in only through the Lead Recovery local text line, (561) 264-6032. Never store images on personal devices.')}
     `,
   },
   {
@@ -1020,7 +1030,7 @@ const ARTICLES = [
         {label:'Pending / no answer', html:`${C.checklist(['Needs to talk to family → schedule a callback with date, time and time zone; keep the lead.','No answer → two calls, voicemail, text; Called 2x NA, LVM, STM.','Don’t convert until qualification is confirmed.'])}`},
       ])}
       <h2 id="examples">Documentation examples</h2>
-      ${C.table(['Outcome','Note'],[['Qualified','Offered $1,000–$5,000/day private pay. Client confirmed budget is feasible. Converted lead; submitted Slack workflow; successfully live transferred to [rep]. Opp Note entered; stage Pending VOB; owner reassigned.'],['Unqualified','Offered $1,000–$5,000/day private pay. Client stated rates are outside budget. Provided SAMHSA and FindTreatment.gov. Lead not converted.']])}
+      ${C.table(['Outcome','Note'],[['Qualified','Offered $1,000–$5,000/day private pay. Client confirmed budget is feasible. Converted lead; submitted Live Transfer Incoming in #qhg-admissions; successfully live transferred to [rep]. Opp Note entered; stage Pending VOB; owner reassigned.'],['Unqualified','Offered $1,000–$5,000/day private pay. Client stated rates are outside budget. Provided SAMHSA and FindTreatment.gov. Lead not converted.']])}
     `,
   },
 
@@ -1044,13 +1054,13 @@ const ARTICLES = [
       ${C.script('To the QHG rep', `<span class="say">“Hey, this is [Rep Name] with Client Engagement. I have [Client’s Name] on the other line that I’d like to transfer over. They’re available to speak now. Are you able to take the call?”</span><br>Give treatment needs, diagnoses or substances, and city/state before connecting.`)}
       ${C.script('Introduce the client', `<span class="say">“Hey, [Client Name], thank you for holding! I have [Admissions Representative] on the line with us. I’ve already provided them with some of the information you shared with me, so they’ll be able to pick up where we left off and walk you through everything. You’re in good hands. I’ll let you two take it from here!”</span>`)}
       ${C.script('If admissions is unavailable', `<span class="say">“Thank you for your patience! It looks like our admissions specialists are currently assisting other clients. I want to make sure we get you connected with someone as soon as possible. Would you be available for a callback shortly, or is there a specific time that works better for you?”</span><br>Document the callback time and notify QHG Admissions.`)}
-      ${C.script('Voicemail', `<span class="say">“Hey there, this is [Rep Name] following up on your recent inquiry. I wanted to connect with you and go over some information. Whenever you have a chance, please give me a call back at [Callback Number]. I look forward to speaking with you!”</span>`)}
+      ${C.script('Voicemail', `<span class="say">“Hey there, this is [Rep Name] following up on your recent inquiry. I wanted to connect with you and go over some information. Whenever you have a chance, please give me a call back at (855) 918-1565. I look forward to speaking with you!”</span>`)}
     `,
   },
   {
     id:'bda-script', cat:'Call Scripts', icon:'clipboard-list', title:'BDA Callback Script',
     author:'Call Scripts', updated:'Dec 21, 2026', read:3,
-    tags:['bda','callback','script','hmo','epo','seven questions','sex offender','travel'],
+    tags:['bda','callback','script','hmo','epo','eight questions','sex offender','travel','treatment facility'],
     excerpt:'For insurance-verified HMO and EPO opportunities routed to BDA. No live transfer.',
     body:()=>`
       ${C.script('Introduction', `<span class="say">“Hi, is this [Client Name]? Hey there! This is [Rep Name]. I’m reaching out regarding the form you submitted online. Were you seeking help for yourself or for a loved one?”</span><br><span class="say">“Ok, got it. Were you seeking help for mental health, substance abuse, or both?”</span>`)}
@@ -1062,11 +1072,11 @@ const ARTICLES = [
         {t:'5 · Level of care', body:'“What level of care are you looking for? Are you looking for detox, residential treatment, PHP, IOP, or are you unsure?”'},
         {t:'6 · Current location', body:'“What city and state are you physically located in right now?”'},
         {t:'7 · Travel willingness and funds', body:'“Would you be willing to travel for treatment if we found a program that meets your needs? If so, would you have the funds available to cover transportation?”'},
-        {t:'8 · Current treatment facility', body:'“Are you currently in a treatment facility or program? If so, what level of care are you receiving there?”'},
+        {t:'8 · Current treatment facility', body:'“Are you currently in a treatment facility? If so, what level of care are you receiving there?” Ask on every BDA screen.'},
       ])}
-      ${C.script('Closing', `<span class="say">“I really appreciate you taking the time to share all of that with me. I’m going to get this information over to our team so they can work on finding the right program for you. Someone from our team should be giving you a call back in about half an hour to go over the next steps. Will you be available to speak around then?”</span><br><span class="say">“Perfect. Thank you again for your time, and please keep an eye out for their call!”</span>`)}
-      ${C.callout('info','Then','If the client is unavailable, confirm a preferred callback time. Send Referral in Salesforce (SOP 7).')}
-      ${C.script('Voicemail', `<span class="say">“Hey there, this is [Rep Name] following up on your recent inquiry. I wanted to connect with you and go over some information. Whenever you have a chance, please give me a call back at [Callback Number]. I look forward to speaking with you!”</span>`)}
+      ${C.script('Closing', `<span class="say">“I really appreciate you taking the time to share all of that with me. I’m going to get this information over to our team so they can work on finding the right program for you. Our team should call you back in 30 minutes to an hour. Will you be available then?”</span><br><span class="say">“Perfect. Thank you again for your time, and please keep an eye out for their call!”</span>`)}
+      ${C.callout('info','Then','Record availability and time zone. Send Referral in Salesforce (SOP 7). Never live-transfer to BDA.')}
+      ${C.script('Voicemail', `<span class="say">“Hey there, this is [Rep Name] following up on your recent inquiry. I wanted to connect with you and go over some information. Whenever you have a chance, please give me a call back at (855) 918-1565. I look forward to speaking with you!”</span>`)}
     `,
   },
   {
@@ -1079,10 +1089,10 @@ const ARTICLES = [
       ${C.script('Needs and location', `<span class="say">“Are you looking for help for yourself or someone else?”</span><br><span class="say">“Tell me a little about what’s been going on. Is it substance use, mental health, or both?”</span><br><span class="say">“What city and state are you currently in?”</span>`)}
       ${C.script('Clarify the insurance', `<span class="say">“I wasn’t able to verify the insurance information on your form. We just need a little more information. How do you receive this insurance? Is it through your employer, or through the state there?”</span>`)}
       ${C.tabs('unv',[
-        {label:'Employer → QHG', html:`${C.script('Card request', `<span class="say">“Thanks—that helps. Could you text us clear pictures of the front and back of your insurance card? I’ll send those to our Admissions team so they can take a closer look at your coverage and next steps.”</span>`)}${C.callout('info','Rep action','Request photos through approved messaging; route card info, location and needs to QHG Admissions. Don’t guarantee coverage.')}`},
-        {label:'Marketplace → BDA', html:`${C.script('Card request', `<span class="say">“Thanks—that helps. Could you text us clear pictures of the front and back of your insurance card? I’ll send those to the team that handles these plans so they can review your coverage and next steps.”</span>`)}${C.callout('info','Rep action','Ask the 7 BDA questions, prep for callback, send referral. Don’t guarantee coverage.')}`},
+        {label:'Employer → QHG', html:`${C.script('Card request', `<span class="say">“Thanks—that helps. Could you text us clear pictures of the front and back of your insurance card? I’ll send those to our Admissions team so they can take a closer look at your coverage and next steps.”</span>`)}${C.callout('info','Rep action','Photos via (561) 264-6032. Convert only if the plan is active, employer-based and the photos are clear; then QHG workflow and live transfer. Note “not verifying in verify”. Don’t guarantee coverage.')}`},
+        {label:'Marketplace → BDA', html:`${C.script('Card request', `<span class="say">“Thanks—that helps. Could you text us clear pictures of the front and back of your insurance card? I’ll send those to the team that handles these plans so they can review your coverage and next steps.”</span>`)}${C.callout('info','Rep action','Photos via (561) 264-6032. Convert only if the plan is active, marketplace-based and the photos are clear; then the eight BDA questions, callback and Send Referral. Note “not verifying in verify”. Don’t guarantee coverage.')}`},
         {label:'State coverage', html:`${C.script('Private pay', `<span class="say">“Thank you for clarifying. If your coverage isn’t accepted at our programs, would paying privately for treatment be an option for you?”</span><br><b>Yes:</b> <span class="say">“Our facilities range from approximately $1,000 to $5,000 per day, depending on the program and level of care. What daily budget would be manageable for you?”</span> Budget fits → <span class="say">“Let me connect you with Admissions so they can review the specific options and costs with you.”</span><br><b>No:</b> <span class="say">“I understand. You can call SAMHSA’s treatment referral helpline at 1-800-662-4357 to ask about treatment options in your area that may accept your coverage. Would you like me to repeat that number?”</span>`)}${C.callout('warn','Rep action','Confirm the coverage is state-funded before using this path. A verification failure alone doesn’t establish the insurance type.')}`},
-        {label:'Unsure', html:`${C.script('Ask', `<span class="say">“No problem. Do you have your insurance card available? Pictures of the front and back will help us identify the plan and figure out the next step.”</span>`)}${C.callout('info','Rep action','Keep insurance marked unverified and request a routing review before transferring.')}`},
+        {label:'Unsure', html:`${C.script('Ask', `<span class="say">“No problem. Do you have your insurance card available? Pictures of the front and back will help us identify the plan and figure out the next step.”</span>`)}${C.callout('info','Rep action','Not all three conditions met: don’t convert. Keep the lead in Form Sub - Need More Info and ask for card photos.')}`},
       ])}
     `,
   },
@@ -1094,7 +1104,8 @@ const ARTICLES = [
     body:()=>`
       ${C.script('Opening', `<span class="say">“Hey, is this [First Name]? This is [Rep Name] with Quadrant Health. We received your form submission online. Were you seeking help for yourself or for a loved one?”</span>`)}
       ${C.script('Reason and location', `<span class="say">“Can you tell me a little about what’s been going on? Is it substance use, mental health, or both?”</span><br><span class="say">“What city and state are you currently in?”</span>`)}
-      ${C.callout('warn','State exceptions (call script) — convert and send a BDA referral','<b>Iowa, Kentucky or Ohio</b> with mental health or substance use. <b>Texas</b> with substance use. <br><span class="text-xs" style="color:var(--text-3)">* SOPs 1 and 10 don’t include this rule yet — confirm with your supervisor.</span>')}
+      <h2 id="states">State routing</h2>
+      ${C.table(['Client location','Presenting concern','Action'],[['Iowa, Kentucky, Ohio','Mental health, substance use or both',BDA+' callback referral'],['Texas','Substance use, including co-occurring mental health',BDA+' callback referral'],['Texas','Mental health only','Private pay, else SAMHSA'],['All other states','Mental health, substance use or both','Private pay, else SAMHSA']])}
       ${C.script('Private pay', `<span class="say">“We’ve confirmed your insurance is [Medicaid/Medicare]. Our programs would require private payment with that plan. Would paying privately for treatment be an option for you?”</span>`)}
       ${C.tabs('mm',[
         {label:'Yes', html:`${C.script('Budget', `<span class="say">“Our facilities range from $1,000 to $5,000 per day, depending on the program and level of care. What daily budget would be manageable for you?”</span><br>Budget fits: <span class="say">“Thank you for sharing that. Let me connect you with Admissions so they can go over the specific options and costs with you.”</span>`)}${C.callout('info','Then','Convert the opportunity and follow the QHG Live Transfer process.')}`},
@@ -1105,10 +1116,10 @@ const ARTICLES = [
   {
     id:'voicemail-text', cat:'Call Scripts', icon:'message-square-text', title:'Voicemail & Text Templates',
     author:'Call Scripts', updated:'Dec 21, 2026', read:4,
-    tags:['voicemail','text','sms','templates','follow-up','opt-out','missed call','final follow-up'],
+    tags:['voicemail','text','sms','templates','follow-up','stop request','855-918-1565','missed call','final follow-up'],
     excerpt:'Approved voicemail, the first text, and ten follow-up text templates.',
     body:()=>`
-      ${C.script('Voicemail — new form', `<span class="say">“Hi, this is [Rep Name]. I’m responding to the form submission I just received. Please give me a call back at [Callback Number]. Again, that’s [Callback Number]. Thank you.”</span>`)}
+      ${C.script('Voicemail — new form', `<span class="say">“Hi, this is [Rep Name]. I’m responding to the form submission I just received. Please give me a call back at (855) 918-1565. Again, that’s (855) 918-1565. Thank you.”</span>`)}
       ${C.script('First text — new form', `Hi there. I just received your form submission online. Were you seeking help for yourself or for a loved one?`)}
       <h2 id="followups">Follow-up texts</h2>
       ${C.accordion([
@@ -1124,7 +1135,7 @@ const ARTICLES = [
         {t:'10 · Final follow-up', body:'Hey there! I’ve tried reaching out a few times but haven’t had the opportunity to connect with you. I want to respect your time and space, so I’ll hold off on reaching out for now. If you ever need assistance or have any questions, please don’t hesitate to reach back out. Wishing you all the best!'},
       ])}
       <h2 id="rules">Rules for reps</h2>
-      ${C.checklist(['Pick the template by previous contact attempts; review past messages first.','Never send the same template to a person twice.','Once someone replies, switch to a natural, individual conversation.','Document every attempt and response.','Include the required opt-out language; honor stop requests immediately.','Compassionate, professional, non-judgmental tone.'])}
+      ${C.checklist(['Pick the template by previous contact attempts; review past messages first.','Never send the same template to a person twice.','Once someone replies, switch to a natural, individual conversation.','Document every attempt and response.','Honor and document every stop request. Separate opt-out and “no longer interested” SOPs are coming from QHG.','Ask for card photos only through the Lead Recovery local text line, (561) 264-6032.','Compassionate, professional, non-judgmental tone.'])}
     `,
   },
 
@@ -1140,7 +1151,7 @@ const ARTICLES = [
       <h2 id="colors">2 · Find it and follow its color</h2>
       <div class="ins-legend">
         <div class="ins-card ins-qhg"><div class="k">QHG Admissions</div><div class="a">Live transfer → <b>Live Transfer Incoming</b> workflow first. Pending VOB.</div></div>
-        <div class="ins-card ins-bda"><div class="k">BDA Admissions</div><div class="a">Seven questions → prep for callback → <b>Send Referral</b>. Owner Robert Spady.</div></div>
+        <div class="ins-card ins-bda"><div class="k">BDA Admissions</div><div class="a">Eight questions → callback in 30–60 min → <b>Send Referral</b>. Owner Robert Spady.</div></div>
         <div class="ins-card ins-gov"><div class="k">Private pay / SAMHSA</div><div class="a">Offer $1,000–$5,000/day. Can’t afford → <b>SAMHSA</b>, don’t convert.</div></div>
       </div>
       <h2 id="lookup">3 · Look it up</h2>
@@ -1150,7 +1161,9 @@ const ARTICLES = [
       <div class="ins-group" data-ins-group><div class="ins-group-hd"><span class="badge badge-danger">Government / none (${INS_LOOKUP.gov.length})</span><span class="text-sm" style="color:var(--text-3)">Private-pay conversation · else SAMHSA</span></div><div class="ins-grid">${insChips(INS_LOOKUP.gov,'gov')}</div></div>
       <div id="insEmpty" class="ins-empty">${C.callout('warn','Not listed','Carriers not on the exception list route by plan type and OON benefits. Unsure? Don’t guess — ask your supervisor.')}</div>
       <h2 id="check">* Check with your supervisor</h2>
-      ${C.checklist(['<b>OAP</b>: SOPs 1 and 5 route OAP to QHG, but SOP 3 says to confirm network and routing first.','<b>Medicaid/Medicare state exceptions</b> (IA, KY, OH, TX) come from the call script only.','<b>Unknown plan type</b> with no client contact — interim handling pending director approval.'])}
+      <h2 id="states">Medicaid / Medicare by state</h2>
+      ${C.table(['Client location','Presenting concern','Action'],[['Iowa, Kentucky, Ohio','MH, SUD or both',BDA+' callback'],['Texas','SUD, incl. co-occurring MH',BDA+' callback'],['Texas','MH only','Private pay, else SAMHSA'],['All other states','MH, SUD or both','Private pay, else SAMHSA']])}
+      ${C.checklist(['<b>OAP</b>: SOPs 1 and 5 route OAP to QHG, but SOP 3 says to confirm network and routing first.','<b>Unknown plan type</b> with no client contact — interim handling pending director approval.'])}
     `,
   },
 
@@ -1165,7 +1178,7 @@ const ARTICLES = [
         ['QHG successful transfer','<span class="badge badge-success">Yes</span>','Pending VOB / accepting QHG rep'],
         ['BDA callback prepared','<span class="badge badge-success">Yes</span>','Closed – Referring Out – Unqualified Insurance / Robert Spady + Send Referral'],
         ['Verified, no answer yet','<span class="badge badge-success">Yes</span>','Attempting Contact / you'],
-        ['Verification failed, no answer','<span class="badge badge-danger">No</span>','Form Sub – Need More Info / existing owner'],
+        ['Verification failed, no answer','<span class="badge badge-danger">No</span>','Form Sub - Need More Info / existing owner'],
         ['Medicaid/Medicare, no resources','<span class="badge badge-danger">No</span>','Dead Lead – No Financial Resources (SOP 1) · SAMHSA given'],
         ['Private pay qualified','<span class="badge badge-success">Yes</span>','Pending VOB / accepting QHG rep (SOP 10)'],
         ['QHG transfer unsuccessful','<span class="badge badge-success">Yes</span>','Keep current stage and ownership *'],
@@ -1184,10 +1197,11 @@ const ARTICLES = [
     excerpt:'Copy-ready note formats for every handoff.',
     body:()=>`
       ${C.script('QHG transfer (SOP 1)', `Client is located in [city/state] and seeking treatment for [MH/SUD and presenting concerns]. Successfully transferred client to [QHG representative]. Opportunity moved to Pending VOB and ownership reassigned accordingly.`)}
-      ${C.script('BDA callback (SOP 1)', `Verified [carrier/plan type]; meets BDA routing criteria. Substance/frequency/DOLU: __; MH: __; medical: __; sex offender: __; LOC: __; location: __; travel/funds: __; current facility/LOC: __. Client prepared for callback within approximately 30 minutes. Referral sent; stage and owner updated.`)}
+      ${C.script('BDA callback (SOP 1)', `Verified [carrier/plan type]; meets BDA routing criteria. Substance/frequency/DOLU: __; MH: __; medical: __; sex offender: __; LOC: __; location: __; travel/funds: __; current facility/LOC: __. Client prepared for callback in 30 minutes to an hour; availability/time zone: __. Referral sent; stage and owner updated.`)}
+      ${C.script('Unverified exception (SOP 9)', `Not verifying in verify. Client confident plan is active; confirmed [employer/marketplace] coverage; clear card photos received. Verification unresolved. [QHG/BDA process followed].`)}
       ${C.script('No answer', `Called 2x NA, LVM, STM`)}
       ${C.script('Verification failed', `Invalid Member ID. Called 2x NA, LVM, STM. Form Sub - Need More Info.`)}
-      ${C.script('Private pay — qualified', `Offered $1,000–$5,000/day private pay. Client confirmed budget is feasible. Converted lead; submitted Slack workflow; successfully live transferred to [rep]. Opp Note entered; stage Pending VOB; owner reassigned.`)}
+      ${C.script('Private pay — qualified', `Offered $1,000–$5,000/day private pay. Client confirmed budget is feasible. Converted lead; submitted Live Transfer Incoming in #qhg-admissions; successfully live transferred to [rep]. Opp Note entered; stage Pending VOB; owner reassigned.`)}
       ${C.script('Private pay — unqualified', `Offered $1,000–$5,000/day private pay. Client stated rates are outside budget. Provided SAMHSA and FindTreatment.gov. Lead not converted.`)}
     `,
   },
@@ -1250,11 +1264,11 @@ const ARTICLES = [
     tags:['compliance','hipaa','phi','crisis','safety','opt-out','consent','contact hours','never'],
     excerpt:'The rules that apply to every call, text and record.',
     body:()=>`
-      ${C.callout('danger','Safety first','Immediate safety concerns take priority over everything and go through the company crisis escalation procedure — before any routine referral or documentation.')}
+      ${C.callout('danger','Safety first','Immediate safety concerns take priority over everything and go through the crisis escalation procedure — before any routine referral or documentation. QHG is supplying the written offshore crisis escalation SOP; it will be practised before live calls.')}
       <h2 id="rules">Always</h2>
-      ${C.checklist(['Follow HIPAA and substance-use record confidentiality rules.','Respect consent, permitted contact hours, contact frequency and opt-out requests.','Use only approved secure systems and authorized Slack channels for PHI and insurance cards.','Share only authorized, necessary information.'])}
+      ${C.checklist(['Follow HIPAA and substance-use record confidentiality rules.','Respect consent, permitted contact hours and contact frequency. Honor and document every stop request.','Use only approved secure systems; card photos only via the Lead Recovery text line, (561) 264-6032.','Share only authorized, necessary information.'])}
       <h2 id="never">Never</h2>
-      ${C.xlist(['Guarantee coverage, benefits, network acceptance or admission','Quote unauthorized prices or discounts','Fabricate screening answers or document actions that didn’t occur','Convert unverified insurance or misroute Medicaid/Medicare','Store insurance card images on a personal device'])}
+      ${C.xlist(['Guarantee coverage, benefits, network acceptance or admission','Quote unauthorized prices or discounts','Fabricate screening answers or document actions that didn’t occur','Convert unverified insurance outside the SOP 9 exception, or misroute Medicaid/Medicare','Live-transfer a client to BDA','Store insurance card images on a personal device'])}
       <h2 id="qa">Supervisor targets</h2>
       ${C.table(['Area','Target'],[['Unverified insurance conversions','Zero'],['Medicaid/Medicare misroutes','Zero'],['Falsely documented transfers','Zero'],['BDA referral steps and QHG transfer steps','100% completion'],['First contact on new forms','Within 5 minutes']])}
     `,
@@ -1288,23 +1302,70 @@ const ARTICLES = [
   },
   {
     id:'open-items', cat:'For Review', icon:'list-todo', title:'Open Items to Confirm',
-    author:'Reference', updated:'Dec 21, 2026', read:2,
-    tags:['open items','pending','director approval','conflicts','confirm','oap','callback time'],
-    excerpt:'Where the source documents disagree or are pending approval. Ask before relying on these.',
-    body:()=>C.table(['Topic','What the documents say'],[
-      ['BDA callback time','SOP 7: 30 minutes to an hour. SOPs 1, 8 and the BDA script: about 30 minutes.'],
-      ['OAP routing','SOPs 1 and 5: QHG. SOP 3 and SOP 5 special scenarios: confirm with supervisor.'],
-      ['Medicaid/Medicare state exceptions','Call script: IA, KY, OH (MH or SUD) and TX (SUD) → convert and BDA referral. SOPs 1 and 10 don’t mention it.'],
-      ['#bda-admissions workflow','SOP 1 requires a Prepped for Callback workflow; SOP 7 uses Send Referral only.'],
-      ['Medicaid/Medicare, no resources','SOP 1: Dead Lead – No Financial Resources. SOP 10: keep as lead with an approved financially-unqualified disposition.'],
-      ['Private-pay range','Scripts quote $1,000–$5,000/day; NJ and Ohio outpatient programs list $500–$750/day.'],
-      ['QHG transfer unanswered','Retain ownership until successful handoff — pending director approval.'],
-      ['Verified, plan type unknown, no answer','Retain converted opportunity; document pending card review — pending approval.'],
-      ['Medicaid/Medicare client doesn’t answer','Keep lead open until private-pay eligibility is determined — pending approval.'],
-      ['Unknown plan type at conversion','Confirm whether Salesforce allows a blank or pending Plan Type.'],
-      ['Shift video vs SOP 2','The Managing Reps Shift video adds steps SOP 2 doesn’t have: 7 AM is Eastern, CTM “Check Station” before Ready, and checking Inbound Forms – Queue Owned periodically all day because Omni-Channel only rings for a minute or two. It also calls the five-minute first contact a “goal”; SOP 2 makes it a required standard. Consider updating SOP 2.'],
-      ['Facilities sheet','Ocean Coast website spelled “oceancoasstrecovery.com”; Ohio accreditation listed as both “in progress” and JCAHO; NJ virtual night track listed as Mon/Tue/Thu and Mon/Wed/Thu.'],
-    ]),
+    author:'Reference', updated:'Dec 22, 2026', read:2,
+    tags:['open items','pending','director approval','conflicts','confirm','oap','logins','crisis','privacy'],
+    excerpt:'What is still open after the director’s Dec 22 clarifications, and what they settled.',
+    body:()=>`
+      <h2 id="open">Still open</h2>
+      ${C.table(['Topic','Status'],[
+        ['System logins (G1)','In progress. Jacob is coordinating; test each trainee’s access once accounts exist.'],
+        ['Opt-out and “no longer interested” SOPs (G4)','Pending. Until then, honor and document stop requests.'],
+        ['Offshore crisis escalation SOP (G7)','Pending. Add to training and practise before live calls.'],
+        ['Offshore privacy, access and agreements (G10)','Pending a QHG update.'],
+        ['Local payroll and acknowledgments (G11)','AGS HR and Legal to confirm.'],
+        ['OAP routing','SOPs 1 and 5: QHG. SOP 3 and SOP 5 special scenarios: confirm with supervisor.'],
+        ['Unknown plan type at conversion','Confirm whether Salesforce allows a blank or pending Plan Type.'],
+        ['SOP 1 interim rows','SOP 1 is now approved (G8). Check the * rows in the Disposition Matrix (QHG transfer unanswered, plan type unknown, Medicaid/Medicare no answer) against the updated SOP 1.'],
+        ['Shift video vs SOP 2','Eastern Time is confirmed (G3). The video still adds CTM “Check Station” and all-day queue checks that SOP 2 doesn’t have.'],
+        ['Facilities sheet','Ohio accreditation pending confirmation. Ocean Coast website spelled “oceancoasstrecovery.com”.'],
+      ])}
+      <h2 id="resolved">Settled on Dec 22</h2>
+      ${C.table(['Topic','Decision'],[
+        ['BDA callback time','30 minutes to an hour (C2).'],
+        ['#bda-admissions workflow','Removed. Salesforce Send Referral only (C1).'],
+        ['Medicaid/Medicare state exceptions','Now official state routing (C6).'],
+        ['Private-pay range and unqualified disposition','SOP 10 is final (C4).'],
+        ['Unverified employer/marketplace plans','Three-condition exception (C5).'],
+        ['NJ virtual night track days','Track unavailable until QHG reopens it (C8).'],
+        ['Need More Info label','Exact label: Form Sub - Need More Info (C8).'],
+      ])}
+      <p class="text-sm" style="color:var(--text-3)">Full list: <a class="kb-link" href="#" onclick="openArticle('director-decisions');return false">Director Clarifications</a>.</p>
+    `,
+  },
+  {
+    id:'director-decisions', cat:'For Review', icon:'stamp', title:'Director Clarifications · Dec 22',
+    author:'Jacob Stevenson, Director of Client Engagement', updated:'Dec 22, 2026', read:3,
+    tags:['director','clarifications','approvals','c1','c5','g6','thresholds','january 4','855-918-1565','561-264-6032','qhg-admissions'],
+    excerpt:'Director decisions C1–C8 and G1–G11, and where each one lives in this knowledge base.',
+    body:()=>`
+      ${C.callout('info','Version 1.0 · December 22, 2026','Decisions for AGS supervisors and trainers, to be reflected in all training materials before January 4 training.')}
+      <h2 id="c">SOP clarifications</h2>
+      ${C.table(['Ref.','Decision','Where'],[
+        ['C1','BDA referrals through Salesforce only: Opp Note + Send Referral (Texas / Quadrant). No BDA Slack step.','<a class="kb-link" href="#" onclick="openArticle(\'sop-bda\');return false">SOP 7</a>'],
+        ['C2','Quote 30 minutes to an hour; record availability and time zone.','<a class="kb-link" href="#" onclick="openArticle(\'bda-script\');return false">BDA script</a>'],
+        ['C3','BDA is callback-only. Never live-transfer to BDA.','SOP 7 · Compliance'],
+        ['C4','SOP 10 is final: $1,000–$5,000/day → QHG; else SAMHSA.','<a class="kb-link" href="#" onclick="openArticle(\'sop-privatepay\');return false">SOP 10</a>'],
+        ['C5','Unverified employer/marketplace plans: convert only if all three conditions are met; note “not verifying in verify”.','<a class="kb-link" href="#" onclick="openArticle(\'sop-unverified\');return false">SOP 9</a>'],
+        ['C6','State routing for Medicaid/Medicare.','<a class="kb-link" href="#" onclick="openArticle(\'medicaid-script\');return false">Medicaid script</a>'],
+        ['C7','Eighth BDA question on every screen.','SOP 7 · BDA script'],
+        ['C8','Label Form Sub - Need More Info; NJ virtual unavailable; Ohio accreditation pending.','<a class="kb-link" href="#" onclick="openArticle(\'facilities\');return false">Facilities</a>'],
+      ])}
+      <h2 id="g">Operational decisions</h2>
+      ${C.table(['Ref.','Status','Direction'],[
+        ['G1','In progress','Test system access for each trainee once accounts are available.'],
+        ['G2','Confirmed','#qhg-admissions; Live Transfer Incoming before each QHG warm transfer.'],
+        ['G3','Confirmed','Eastern Time for training and shifts, incl. 7 AM and 3 PM starts.'],
+        ['G4','SOPs pending','Opt-out wording removed. Honor and document stop requests.'],
+        ['G5','Confirmed','Card photos: Lead Recovery local text line, (561) 264-6032.'],
+        ['G6','Approved','Written exam ≥85% (26/30) · routing and compliance ≥90% (20/22) · mock calls ≥85% average of three · CRM audit ≥90% · zero critical auto-fails.'],
+        ['G7','Pending','Offshore crisis escalation SOP to come; practise before live calls.'],
+        ['G8','Approved','SOP 1 updated and approved.'],
+        ['G9','Confirmed','(855) 918-1565 for outbound calls, callbacks and voicemails.'],
+        ['G10','Pending','QHG update on offshore privacy, access, agreements and outreach.'],
+        ['G11','ET confirmed','AGS HR and Legal to confirm local payroll and acknowledgments.'],
+      ])}
+      ${C.callout('warn','Trainer action','A documented C5 exception that meets all three conditions must not trigger an automatic failure.')}
+    `,
   },
   {
     id:'sop-library', cat:'Reference', icon:'library', title:'SOP Library',
@@ -1373,6 +1434,7 @@ const NAV = [
   {section:'For Review', mgr:true, items:[
     {id:'article:doc-status', label:'Document Status', icon:'clipboard-check'},
     {id:'article:open-items', label:'Open Items', icon:'list-todo'},
+    {id:'article:director-decisions', label:'Director Clarifications', icon:'stamp'},
   ]},
 ];
 </script>
@@ -1520,7 +1582,7 @@ function renderDashboard(){
             <h3 class="font-display font-700 flex items-center gap-2 mb-3" style="color:var(--text)"><i data-lucide="megaphone" class="w-[18px] h-[18px]" style="color:var(--brand)"></i> Reminders</h3>
             <div class="space-y-3">
               ${C.callout('warn','Carrier exceptions first','Ambetter, Oscar, Baylor Scott &amp; White, Select Health, VA, TRICARE, Sharp, Premera BCBS and BCBS Texas always go to BDA — even PPO.')}
-              ${C.callout('info','Workflow before transfer','Submit Live Transfer Incoming in Slack before dialing 844-493-9458.')}
+              ${C.callout('info','Workflow before transfer','Submit Live Transfer Incoming in #qhg-admissions before dialing 844-493-9458.')}
             </div>
           </div>
           <div class="kcard p-5 mgr-only" style="border-color:color-mix(in srgb,#F59E0B 45%,var(--line))">
@@ -1531,7 +1593,7 @@ function renderDashboard(){
           <div class="kcard p-5">
             <h3 class="font-display font-700 flex items-center gap-2 mb-3" style="color:var(--text)"><i data-lucide="target" class="w-[18px] h-[18px]" style="color:var(--brand)"></i> Daily Targets</h3>
             <div class="grid grid-cols-2 gap-3">
-              ${[['5 min','First contact on new forms'],['175–200','Outbound calls a day'],['2 calls','Then voicemail + text'],['~30 min','BDA callback window']].map(([b,s])=>`<div class="rounded-xl p-3" style="background:var(--brand-soft)"><div class="font-display font-800 text-lg" style="color:var(--brand)">${b}</div><div class="text-xs mt-0.5" style="color:var(--text-2)">${s}</div></div>`).join('')}
+              ${[['5 min','First contact on new forms'],['175–200','Outbound calls a day'],['2 calls','Then voicemail + text'],['30–60 min','BDA callback window']].map(([b,s])=>`<div class="rounded-xl p-3" style="background:var(--brand-soft)"><div class="font-display font-800 text-lg" style="color:var(--brand)">${b}</div><div class="text-xs mt-0.5" style="color:var(--text-2)">${s}</div></div>`).join('')}
             </div>
           </div>
           <div class="kcard p-5">
